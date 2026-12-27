@@ -9,6 +9,22 @@ A simple ray tracer written in C++ that renders 3D scenes directly to the termin
 - **Custom scene building** through text-based scene files
 - **Multiple output formats**: Terminal display, PNG images, and frame sequences
 
+## Building
+Requires CMake 3.10+, a C++17 compiler, libpng, ncurses, and OpenMP.
+
+```sh
+cmake -S . -B build
+cmake --build build -j
+```
+
+This builds two binaries: `build/Raytracer` (optimized) and `build/Raytracer_debug`.
+
+Run from the repository root, since scene and mesh paths are relative to it:
+
+```sh
+./build/Raytracer -s 15
+```
+
 ## Usage
 ### Command Line Options
 
@@ -28,8 +44,9 @@ This simple script prints the contents of a directory of ascii frames to the ter
 
 ### Controls
 - `W`, `A`, `S`, `D`: Move camera forward, left, backward, right
+- Arrow keys: Turn the camera (look up, down, left, right)
 - `Q`: Quit
-- `R`: Toggle rotate mode, using WASD to rotate the camera around the selected object
+- `R`: Toggle rotate mode, where the arrow keys orbit the camera around the object at the center of the view and WASD does nothing
 
 ## Notes
 The "pixels" in the terminal are not perfectly square, so the image may appear stretched if the aspect ratio is not correct for your terminal. I guessed the aspect ratio based on my terminal settings. Change the `PIXEL_AR` variable in `config.h` to adjust.
